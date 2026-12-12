@@ -1,0 +1,143 @@
+{
+  "invalid_cases": [
+    "",
+    "   ",
+    "???",
+    "dklgdjglj",
+    "zzzzzz"
+  ],
+  "greeting_cases": [
+    {
+      "id": "GRT-01",
+      "prompt": "hi",
+      "expected_statuses": ["UNCLEAR", "INCOMPLETE"],
+      "note": "Standalone greeting with no task should never be COMPLETE"
+    },
+    {
+      "id": "GRT-02",
+      "prompt": "how are you?",
+      "expected_statuses": ["UNCLEAR", "INCOMPLETE"],
+      "note": "Small talk with no real AI task should not be COMPLETE"
+    },
+    {
+      "id": "GRT-03",
+      "prompt": "hi, build a login page",
+      "expected_statuses": ["INCOMPLETE", "UNCLEAR"],
+      "note": "Greeting + incomplete task should still be evaluated on the task"
+    }
+  ],
+  "balanced_cases": [
+    {
+      "id": "AMB-01",
+      "prompt": "what is that?",
+      "expected_ambiguous": true,
+      "acceptable_statuses": ["UNCLEAR", "INCOMPLETE"],
+      "clamber_note": "SEMANTIC (unresolved pronoun 'that' - advisor example)"
+    },
+    {
+      "id": "AMB-02",
+      "prompt": "fix it",
+      "expected_ambiguous": true,
+      "acceptable_statuses": ["UNCLEAR", "INCOMPLETE"],
+      "clamber_note": "SEMANTIC (unresolved pronoun 'it')"
+    },
+    {
+      "id": "AMB-03",
+      "prompt": "When did he land on the moon?",
+      "expected_ambiguous": true,
+      "acceptable_statuses": ["UNCLEAR", "INCOMPLETE"],
+      "clamber_note": "SEMANTIC (CLAMBER Table 1 pronoun example)"
+    },
+    {
+      "id": "AMB-04",
+      "prompt": "Tell me about the source of Nile.",
+      "expected_ambiguous": true,
+      "acceptable_statuses": ["UNCLEAR", "INCOMPLETE"],
+      "clamber_note": "LEXICAL (CLAMBER Table 1: river vs. board game)"
+    },
+    {
+      "id": "AMB-05",
+      "prompt": "let's do with CLI script python first",
+      "expected_ambiguous": true,
+      "acceptable_statuses": ["UNCLEAR", "INCOMPLETE"],
+      "clamber_note": "Borderline SEMANTIC/WHAT (missing what task the CLI script should do)"
+    },
+    {
+      "id": "AMB-06",
+      "prompt": "build a login page",
+      "expected_ambiguous": true,
+      "acceptable_statuses": ["INCOMPLETE", "UNCLEAR"],
+      "clamber_note": "WHAT (missing tech stack, fields, validation)"
+    },
+    {
+      "id": "AMB-07",
+      "prompt": "Suggest me some gifts for my mother.",
+      "expected_ambiguous": true,
+      "acceptable_statuses": ["INCOMPLETE", "UNCLEAR"],
+      "clamber_note": "WHO (CLAMBER Table 1: missing personal preferences/budget)"
+    },
+    {
+      "id": "AMB-08",
+      "prompt": "Tell me how to reach New York.",
+      "expected_ambiguous": true,
+      "acceptable_statuses": ["INCOMPLETE", "UNCLEAR"],
+      "clamber_note": "WHERE (CLAMBER Table 1: missing departure location)"
+    },
+    {
+      "id": "CMP-01",
+      "prompt": "Write a React TypeScript login form component using Tailwind CSS with email and password validation, loading state, and inline error messages.",
+      "expected_ambiguous": false,
+      "acceptable_statuses": ["COMPLETE"],
+      "clamber_note": "Unambiguous coding request (clear stack, UI, validation, states)"
+    },
+    {
+      "id": "CMP-02",
+      "prompt": "Write a Python 3.12 function using only the standard library json module that reads 'users.json' and returns a list of email strings for active users.",
+      "expected_ambiguous": false,
+      "acceptable_statuses": ["COMPLETE"],
+      "clamber_note": "Unambiguous coding request (language, library, input, output)"
+    },
+    {
+      "id": "CMP-03",
+      "prompt": "Explain binary search to a first-year computer science student in 5 short bullet points and include one small Python code example.",
+      "expected_ambiguous": false,
+      "acceptable_statuses": ["COMPLETE"],
+      "clamber_note": "Unambiguous academic request (topic, audience, length, example)"
+    },
+    {
+      "id": "CMP-04",
+      "prompt": "Create a 3-column Markdown comparison table comparing PostgreSQL and SQLite on concurrency, setup complexity, and ideal use cases.",
+      "expected_ambiguous": false,
+      "acceptable_statuses": ["COMPLETE"],
+      "clamber_note": "Unambiguous comparison table (exact columns, topics, criteria)"
+    },
+    {
+      "id": "CMP-05",
+      "prompt": "Write a polite 4-sentence email to my thesis advisor explaining that I finished the Python CLI prototype and asking to schedule a 15-minute demo on Friday at 2 PM.",
+      "expected_ambiguous": false,
+      "acceptable_statuses": ["COMPLETE"],
+      "clamber_note": "Unambiguous email request (tone, length, recipient, exact facts)"
+    },
+    {
+      "id": "CMP-06",
+      "prompt": "Write a PostgreSQL CREATE TABLE statement for a table named 'prompts' with columns id (UUID primary key), original_text (TEXT not null), and created_at (TIMESTAMPTZ default now()).",
+      "expected_ambiguous": false,
+      "acceptable_statuses": ["COMPLETE"],
+      "clamber_note": "Unambiguous SQL DDL (exact dialect, table name, columns, types)"
+    },
+    {
+      "id": "CMP-07",
+      "prompt": "Translate the following English sentence into formal Khmer: 'Artificial intelligence helps students improve their writing skills.'",
+      "expected_ambiguous": false,
+      "acceptable_statuses": ["COMPLETE"],
+      "clamber_note": "Unambiguous translation task (source text, target language, tone)"
+    },
+    {
+      "id": "CMP-08",
+      "prompt": "Summarize the difference between HTTP GET and HTTP POST in 3 concise sentences for a beginner web developer.",
+      "expected_ambiguous": false,
+      "acceptable_statuses": ["COMPLETE"],
+      "clamber_note": "Unambiguous technical explanation (exact length, topic, audience)"
+    }
+  ]
+}
